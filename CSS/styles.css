@@ -1,0 +1,114 @@
+:root {
+  --seafoam: #AFCCC5;
+  --bg-tint: #E8FBFA;
+  --text: #1F2D2B;
+  --white: #ffffff;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg-tint);
+  max-width: 430px;      /* phone-sized width */
+  margin: 0 auto;        /* centres it on desktop */
+  min-height: 100vh;
+}
+
+h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.top-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 12px 20px;
+  background: var(--bg-tint);
+}
+
+.logo {
+  grid-column: 2;
+  justify-self: center;
+  height: 40px;
+}
+
+.icon-btn {
+  grid-column: 3;
+  justify-self: end;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+}
+
+.page {
+  background: var(--white);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 20px 90px;   /* extra bottom space so the nav doesn't cover content */
+}
+
+.greeting {
+  font-weight: 400;
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+}
+
+section { margin-bottom: 28px; }
+
+.carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+
+.cafe-card {
+  flex: 0 0 auto;          /* stops cards from shrinking */
+  scroll-snap-align: start;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Large Top Rated cards */
+.cafe-card--large {
+  position: relative;
+  width: 150px;
+  height: 200px;
+  background: #8aa5a0 center / cover no-repeat;
+  color: var(--white);
+}
+
+.cafe-card__info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+  font-size: 0.75rem;
+}
+.cafe-card__info h3 { font-size: 0.9rem; }
+
+/* Small Saved cards */
+.cafe-card--small {
+  width: 120px;
+  border: 1px solid #ccc;
+  padding-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.cafe-card--small h3,
+.cafe-card--small p { padding: 4px 8px 0; }
+
+.cafe-card__img {
+  height: 80px;
+  background: #cfd8d6;
+}
