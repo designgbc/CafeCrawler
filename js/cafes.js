@@ -25,21 +25,21 @@ const cafes = [
   },
   {
     name: "Black Wolf Coffee",
-    image: "",
+    image: "images/black-wolf-coffee.jpg",
     lat: 43.6487, lng: -79.3716,
     rating: "4.0", distance: "Saved",
     amenities: ["outlets", "wifi"]
   },
   {
     name: "Dollop Coffee",
-    image: "",
+    image: "images/dollop-coffee.png",
     lat: 43.6577, lng: -79.4104,
     rating: "4.0", distance: "Saved",
     amenities: ["accessible", "laptop-friendly", "wifi"]
   },
   {
     name: "Fern and Finch Cafe",
-    image: "",
+    image: "images/fern-and-finch-coffee.jpg",
     lat: 43.6601, lng: -79.3868,
     rating: "4.0", distance: "Saved",
     amenities: ["outlets", "wifi"]

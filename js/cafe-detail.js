@@ -39,25 +39,25 @@ const cafeDetails = {
   },
   "black-wolf-coffee": {
     name: "Black Wolf Coffee",
-    image: "images/cafe-foret.jpg",
-    secondaryImage: "images/cafe-foret.jpg",
-    thirdImage: "images/cafe-foret.jpg",
+    image: "images/black-wolf-coffee.jpg",
+    secondaryImage: "images/black-wolf-coffee.jpg",
+    thirdImage: "images/black-wolf-coffee.jpg",
     rating: "★★★★☆ 4.0",
     about: "A local coffee stop with a laid-back setting for a quick drink or a relaxed catch-up."
   },
   "dollop-coffee": {
     name: "Dollop Coffee",
-    image: "images/cafe-foret.jpg",
-    secondaryImage: "images/cafe-foret.jpg",
-    thirdImage: "images/cafe-foret.jpg",
+    image: "images/dollop-coffee.png",
+    secondaryImage: "images/dollop-coffee.png",
+    thirdImage: "images/dollop-coffee.png",
     rating: "★★★★☆ 4.0",
     about: "A welcoming cafe with comfortable seating and a convenient spot for coffee with friends or study time."
   },
   "fern-and-finch-cafe": {
     name: "Fern and Finch Cafe",
-    image: "images/cafe-foret.jpg",
-    secondaryImage: "images/cafe-foret.jpg",
-    thirdImage: "images/cafe-foret.jpg",
+    image: "images/fern-and-finch-coffee.jpg",
+    secondaryImage: "images/fern-and-finch-coffee.jpg",
+    thirdImage: "images/fern-and-finch-coffee.jpg",
     rating: "★★★★☆ 4.0",
     about: "A cozy neighbourhood cafe with inviting seating and a relaxed atmosphere for coffee and conversation."
   }
