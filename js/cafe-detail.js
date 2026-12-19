@@ -24,16 +24,16 @@ const cafeDetails = {
   "cafe-foret": {
     name: "Cafe Foret",
     image: "images/cafe-foret.jpg",
-    secondaryImage: "images/cafe-foret.jpg",
-    thirdImage: "images/cafe-foret.jpg",
+    secondaryImage: "images/cafe-foret-2.jpg",
+    thirdImage: "images/cafe-foret-3.jpg",
     rating: "★★★★★ 4.8 (75 reviews)",
     about: "A cozy neighbourhood cafe with a relaxed atmosphere, laptop-friendly seating and a strong selection of coffee."
   },
   "project-seoul": {
     name: "Project Seoul",
     image: "images/project-seoul.jpg",
-    secondaryImage: "images/project-seoul.jpg",
-    thirdImage: "images/project-seoul.jpg",
+    secondaryImage: "images/project-seoul-2.jpg",
+    thirdImage: "images/project-seoul-3.jpg",
     rating: "★★★★☆ 4.6 (60 reviews)",
     about: "A modern cafe inspired by Seoul, known for thoughtful drinks, comfortable seating and a welcoming late-opening atmosphere."
   },

@@ -6,17 +6,24 @@
   <title>Cafes | Cafe Crawler</title>
   <meta name="description" content="Browse Toronto cafes and open one to see its hours, amenities, menu and floor plan.">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 </head>
-<body>
+<body class="cafes-page">
 
   <header class="top-bar">
     <img src="images/Logo.png" alt="Cafe Crawler logo" class="logo">
     <button class="icon-btn" aria-label="Search">🔍</button>
   </header>
 
-  <main class="page">
+  <main class="page cafes-page__main">
     <h1 class="page-title">Cafes</h1>
     <p class="page-intro">Browse Toronto cafes. Open one to see its hours, amenities and floor plan.</p>
+
+    <div class="cafes-map-preview">
+      <div id="home-map" class="map-widget" aria-label="Map of cafes near you"></div>
+      <a href="map.html" class="cafes-map-preview__link" aria-label="Open full map"><span>View on map</span></a>
+    </div>
 
     <ul class="cafe-list">
       <li>
@@ -83,5 +90,7 @@
     <a href="map.html"><span class="bottom-nav__icon" aria-hidden="true">📍</span>Map</a>
   </nav>
 
+  <script src="js/cafes.js" defer></script>
+  <script src="js/map.js" defer></script>
 </body>
 </html>
