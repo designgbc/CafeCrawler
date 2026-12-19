@@ -19,19 +19,19 @@
 
     <!-- Photo grid: replace the file names with your own exports -->
     <div class="bento">
-      <div class="bento__item bento__item--main" role="img" aria-label="Inside Avenue Grid" style="background-image: url('images/avenue-grid.jpg');"></div>
-      <div class="bento__item" role="img" aria-label="Avenue Grid seating" style="background-image: url('images/avenue-grid-2.jpg');"></div>
-      <div class="bento__item" role="img" aria-label="Avenue Grid entrance" style="background-image: url('images/avenue-grid-3.jpg');"></div>
+      <div id="detail-photo-main" class="bento__item bento__item--main" role="img" aria-label="Inside Avenue Grid" style="background-image: url('images/avenue-grid.jpg');"></div>
+      <div id="detail-photo-secondary" class="bento__item" role="img" aria-label="Avenue Grid seating" style="background-image: url('images/avenue-grid-2.jpg');"></div>
+      <div id="detail-photo-third" class="bento__item" role="img" aria-label="Avenue Grid entrance" style="background-image: url('images/avenue-grid-3.jpg');"></div>
     </div>
 
     <div class="detail-head">
-      <h1 class="page-title">Avenue Grid</h1>
+      <h1 id="detail-name" class="page-title">Avenue Grid</h1>
       <div class="detail-actions">
         <button type="button" class="icon-btn" id="save-btn" aria-pressed="false" aria-label="Save this cafe">🔖</button>
-        <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Avenue+Grid+Toronto" target="_blank" rel="noopener" aria-label="Get directions (opens Google Maps)">🧭</a>
+        <a id="detail-directions" class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Avenue+Grid+Toronto" target="_blank" rel="noopener" aria-label="Get directions (opens Google Maps)">🧭</a>
       </div>
     </div>
-    <p class="rating">★★★★☆ 4.2 (120 reviews) · <a href="reviews.html">Read Reviews</a></p>
+    <p id="detail-rating" class="rating">★★★★☆ 4.2 (120 reviews) · <a href="reviews.html">Read Reviews</a></p>
 
     <div class="pill-nav" role="tablist" aria-label="Cafe sections">
       <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">About</button>
@@ -41,7 +41,7 @@
 
     <!-- About -->
     <div role="tabpanel" id="panel-about" aria-labelledby="tab-about">
-      <p class="about-text">A bright, high-ceilinged cafe with long shared tables and plenty of seats by the windows. A good stop for a laptop session or a catch-up with a friend.</p>
+      <p id="detail-about" class="about-text">A bright, high-ceilinged cafe with long shared tables and plenty of seats by the windows. A good stop for a laptop session or a catch-up with a friend.</p>
 
       <div class="info-grid">
         <ul class="amenity-icons">

@@ -22,24 +22,24 @@
     <section>
       <h2>Top Rated Cafes</h2>
       <div class="carousel">
-        <article class="cafe-card cafe-card--large" style="background-image: url('images/avenue-grid.jpg');">
+        <a href="cafe-detail.html?cafe=avenue-grid" class="cafe-card cafe-card--large" style="background-image: url('images/avenue-grid.jpg');">
           <div class="cafe-card__info">
             <h3>Avenue Grid</h3>
             <p>4.2 (120) · 4.5 km away</p>
           </div>
-        </article>
-        <article class="cafe-card cafe-card--large" style="background-image: url('images/cafe-foret.jpg');">
+        </a>
+        <a href="cafe-detail.html?cafe=cafe-foret" class="cafe-card cafe-card--large" style="background-image: url('images/cafe-foret.jpg');">
           <div class="cafe-card__info">
             <h3>Cafe Foret</h3>
             <p>4.8 (75) · 5.2 km away</p>
           </div>
-        </article>
-        <article class="cafe-card cafe-card--large" style="background-image: url('images/cafe-foret.jpg');">
+        </a>
+        <a href="cafe-detail.html?cafe=project-seoul" class="cafe-card cafe-card--large" style="background-image: url('images/project-seoul.jpg');">
           <div class="cafe-card__info">
             <h3>Project Seoul</h3>
             <p>4.2 (120) · 6.7 km away</p>
           </div>
-        </article>
+        </a>
       </div>
     </section>
 
@@ -48,14 +48,31 @@
       <h2>Your Saved Cafes</h2>
       <div class="carousel">
         <article class="cafe-card cafe-card--small">
-          <div class="cafe-card__img"></div>
-          <h3>Black Wolf Coffee</h3>
-          <p>★★★★☆</p>
+          <a href="cafe-detail.html?cafe=black-wolf-coffee" aria-label="View Black Wolf Coffee">
+            <div class="cafe-card__img"></div>
+          </a>
+          <div class="cafe-card__title-row">
+            <a href="cafe-detail.html?cafe=black-wolf-coffee"><h3>Black Wolf Coffee</h3></a>
+            <button type="button" class="save-btn" aria-pressed="false" aria-label="Save Black Wolf Coffee">○</button>
+          </div>
         </article>
         <article class="cafe-card cafe-card--small">
-          <div class="cafe-card__img"></div>
-          <h3>Dollop Coffee</h3>
-          <p>★★★★☆</p>
+          <a href="cafe-detail.html?cafe=dollop-coffee" aria-label="View Dollop Coffee">
+            <div class="cafe-card__img"></div>
+          </a>
+          <div class="cafe-card__title-row">
+            <a href="cafe-detail.html?cafe=dollop-coffee"><h3>Dollop Coffee</h3></a>
+            <button type="button" class="save-btn" aria-pressed="false" aria-label="Save Dollop Coffee">○</button>
+          </div>
+        </article>
+        <article class="cafe-card cafe-card--small">
+          <a href="cafe-detail.html?cafe=fern-and-finch-cafe" aria-label="View Fern and Finch Cafe">
+            <div class="cafe-card__img"></div>
+          </a>
+          <div class="cafe-card__title-row">
+            <a href="cafe-detail.html?cafe=fern-and-finch-cafe"><h3>Fern and Finch Cafe</h3></a>
+            <button type="button" class="save-btn" aria-pressed="false" aria-label="Save Fern and Finch Cafe">○</button>
+          </div>
         </article>
       </div>
     </section>
@@ -75,6 +92,20 @@
     <a href="map.html"><span class="bottom-nav__icon" aria-hidden="true">📍</span>Map</a>
   </nav>
 
+<script src="js/cafes.js" defer></script>
 <script src="js/map.js" defer></script>
+<script>
+  document.querySelectorAll(".save-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      const isSaved = button.getAttribute("aria-pressed") === "true";
+      const cafeName = button.closest(".cafe-card__title-row").querySelector("h3").textContent;
+      button.setAttribute("aria-pressed", String(!isSaved));
+      button.textContent = isSaved ? "○" : "●";
+      button.setAttribute("aria-label", isSaved
+        ? `Save ${cafeName}`
+        : `Remove ${cafeName} from saved cafes`);
+    });
+  });
+</script>
 </body>
 </html>

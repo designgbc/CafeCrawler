@@ -36,5 +36,12 @@ const cafes = [
     lat: 43.6577, lng: -79.4104,
     rating: "4.0", distance: "Saved",
     amenities: ["accessible", "laptop-friendly", "wifi"]
+  },
+  {
+    name: "Fern and Finch Cafe",
+    image: "",
+    lat: 43.6601, lng: -79.3868,
+    rating: "4.0", distance: "Saved",
+    amenities: ["outlets", "wifi"]
   }
 ];
