@@ -50,5 +50,5 @@ form.addEventListener("submit", (event) => {
     // Storage can be blocked; the home page will just keep its default name
   }
 
-  window.location.href = "index.html";
+  window.location.href = "home.html";
 });
