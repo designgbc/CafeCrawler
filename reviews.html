@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reviews | Cafe Crawler</title>
-  <meta name="description" content="Read what other visitors say about Toronto cafes, and see the reviews you have written.">
+  <title>Avenue Grid Reviews | Cafe Crawler</title>
+  <meta name="description" content="Read reviews of Avenue Grid from other visitors, see the rating breakdown, and write your own review.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -15,22 +15,71 @@
   </header>
 
   <main class="page">
-    <h1 class="page-title">Reviews</h1>
-    <p class="page-intro">See what other visitors say about Toronto cafes.</p>
+    <div class="reviews-head">
+      <a href="cafe-detail.html" class="reviews-head__back" aria-label="Back to Avenue Grid">‹</a>
+      <h1 class="reviews-head__title">Reviews</h1>
+      <button type="button" class="btn btn--filled" id="write-btn">Write a Review</button>
+    </div>
 
-    <section class="review-list">
-      <article class="review">
-        <h2>Avenue Grid</h2>
-        <p class="rating">★★★★☆</p>
-        <p>Plenty of outlets and a quiet corner by the window. I got a lot of work done here.</p>
-      </article>
-      <article class="review">
-        <h2>Cafe Foret</h2>
-        <p class="rating">★★★★★</p>
-        <p>Warm, calm and easy to find a seat in the afternoon. The staff were friendly.</p>
-      </article>
+    <div class="cafe-summary">
+      <img src="images/avenue-grid.jpg" alt="Inside Avenue Grid" width="82" height="72" class="cafe-summary__img">
+      <div>
+        <h2 class="cafe-summary__name">Avenue Grid</h2>
+        <p><span class="stars" aria-label="4 out of 5 stars"><span class="star-on">★★★★</span><span class="star-off">★</span></span>
+          <strong>4.2</strong> (120 reviews)</p>
+      </div>
+    </div>
+
+    <section class="breakdown" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title">Rating Breakdown</h2>
+      <ul>
+        <li><span>5★</span><span class="bar"><span style="--pct: 50%"></span></span><span>60</span></li>
+        <li><span>4★</span><span class="bar"><span style="--pct: 32.5%"></span></span><span>39</span></li>
+        <li><span>3★</span><span class="bar"><span style="--pct: 10%"></span></span><span>12</span></li>
+        <li><span>2★</span><span class="bar"><span style="--pct: 4.2%"></span></span><span>5</span></li>
+        <li><span>1★</span><span class="bar"><span style="--pct: 3.3%"></span></span><span>4</span></li>
+      </ul>
     </section>
+
+    <div class="list-head">
+      <h2>All Reviews</h2>
+      <label class="visually-hidden" for="sort-select">Sort reviews</label>
+      <select id="sort-select" class="btn">
+        <option value="recent">Most Recent</option>
+        <option value="highest">Highest Rated</option>
+        <option value="lowest">Lowest Rated</option>
+      </select>
+    </div>
+
+    <p id="review-status" class="map-status" aria-live="polite"></p>
+    <div id="review-list"></div>
+
+    <div class="center">
+      <button type="button" class="btn" id="load-more">Load More Reviews</button>
+    </div>
   </main>
+
+  <dialog id="write-dialog" aria-labelledby="dialog-title">
+    <form id="review-form">
+      <h2 id="dialog-title">Write a Review</h2>
+      <label for="field-name">Your name</label>
+      <input id="field-name" name="name" type="text" required maxlength="30" autocomplete="name">
+      <label for="field-rating">Rating</label>
+      <select id="field-rating" name="rating" required>
+        <option value="5">5 stars</option>
+        <option value="4">4 stars</option>
+        <option value="3">3 stars</option>
+        <option value="2">2 stars</option>
+        <option value="1">1 star</option>
+      </select>
+      <label for="field-text">Your review</label>
+      <textarea id="field-text" name="text" rows="4" required maxlength="400"></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn--filled">Post review</button>
+      </div>
+    </form>
+  </dialog>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <a href="index.html"><span class="bottom-nav__icon" aria-hidden="true">🏠</span>Home</a>
@@ -39,5 +88,6 @@
     <a href="map.html"><span class="bottom-nav__icon" aria-hidden="true">📍</span>Map</a>
   </nav>
 
+  <script src="js/reviews.js" defer></script>
 </body>
 </html>

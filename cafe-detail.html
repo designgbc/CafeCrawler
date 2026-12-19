@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avenue Grid | Cafe Crawler</title>
-  <meta name="description" content="Avenue Grid cafe details: about, hours, amenities, menu and floor plan, with reviews from other visitors.">
+  <meta name="description" content="Avenue Grid cafe details: hours, amenities, busy times, menu and floor plan, with reviews from other visitors.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -17,47 +17,104 @@
   <main class="page">
     <a href="cafes.html" class="back-link">← Back to cafes</a>
 
-    <div class="photo-grid" role="img" aria-label="Photos of Avenue Grid (coming soon)">Photos go here</div>
+    <!-- Photo grid: replace the file names with your own exports -->
+    <div class="bento">
+      <div class="bento__item bento__item--main" role="img" aria-label="Inside Avenue Grid" style="background-image: url('images/avenue-grid.jpg');"></div>
+      <div class="bento__item" role="img" aria-label="Avenue Grid seating" style="background-image: url('images/avenue-grid-2.jpg');"></div>
+      <div class="bento__item" role="img" aria-label="Avenue Grid entrance" style="background-image: url('images/avenue-grid-3.jpg');"></div>
+    </div>
 
-    <h1 class="page-title">Avenue Grid</h1>
+    <div class="detail-head">
+      <h1 class="page-title">Avenue Grid</h1>
+      <div class="detail-actions">
+        <button type="button" class="icon-btn" id="save-btn" aria-pressed="false" aria-label="Save this cafe">🔖</button>
+        <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Avenue+Grid+Toronto" target="_blank" rel="noopener" aria-label="Get directions (opens Google Maps)">🧭</a>
+      </div>
+    </div>
     <p class="rating">★★★★☆ 4.2 (120 reviews) · <a href="reviews.html">Read Reviews</a></p>
 
-    <nav class="pill-nav" aria-label="Cafe sections">
-      <a href="#about" class="active">About</a>
-      <a href="#menu">Menu</a>
-      <a href="#floor-plan">Floor Plan</a>
-    </nav>
+    <div class="pill-nav" role="tablist" aria-label="Cafe sections">
+      <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">About</button>
+      <button type="button" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false">Menu</button>
+      <button type="button" role="tab" id="tab-floor" aria-controls="panel-floor" aria-selected="false">Floor Plan</button>
+    </div>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>A bright, high-ceilinged cafe with long shared tables and plenty of seats by the windows. A good stop for a laptop session or a catch-up with a friend.</p>
-    </section>
+    <!-- About -->
+    <div role="tabpanel" id="panel-about" aria-labelledby="tab-about">
+      <p class="about-text">A bright, high-ceilinged cafe with long shared tables and plenty of seats by the windows. A good stop for a laptop session or a catch-up with a friend.</p>
 
-    <section>
-      <h2>Hours</h2>
-      <p>Weekdays 7 a.m. – 8 p.m.<br>Saturday 10 a.m. – 6 p.m.</p>
-    </section>
+      <div class="info-grid">
+        <ul class="amenity-icons">
+          <li><span aria-hidden="true">♿</span> Accessible</li>
+          <li><span aria-hidden="true">🔌</span> Outlets</li>
+          <li><span aria-hidden="true">💻</span> Laptop friendly</li>
+          <li><span aria-hidden="true">🌙</span> Open late</li>
+          <li><span aria-hidden="true">📶</span> Free Wi-Fi</li>
+        </ul>
 
-    <section>
-      <h2>Amenities</h2>
-      <ul class="amenity-list">
-        <li>Accessible</li>
-        <li>Outlets</li>
-        <li>Laptop friendly</li>
-        <li>Open late</li>
-        <li>Free Wi-Fi</li>
-      </ul>
-    </section>
+        <div class="hours-box">
+          <h2>Hours</h2>
+          <p>Weekdays 7 a.m. – 8 p.m.<br>Saturday 10 a.m. – 6 p.m.</p>
+          <div class="busy" role="img" aria-label="Busy hours chart: quietest in the morning, busiest around noon and 3 p.m.">
+            <span style="--h: 30%"></span><span style="--h: 55%"></span>
+            <span style="--h: 90%" class="busy__peak"></span><span style="--h: 80%"></span>
+            <span style="--h: 60%"></span><span style="--h: 35%"></span>
+          </div>
+          <p class="busy__labels"><span>9a</span><span>12p</span><span>3p</span><span>6p</span></p>
+        </div>
+      </div>
 
-    <section id="menu">
+      <h2>Nearby Recommendations</h2>
+      <div class="carousel">
+        <a href="cafe-detail.html" class="cafe-card cafe-card--small">
+          <div class="cafe-card__img"></div>
+          <h3>Black Wolf Coffee</h3>
+          <p>★★★★☆</p>
+        </a>
+        <a href="cafe-detail.html" class="cafe-card cafe-card--small">
+          <div class="cafe-card__img"></div>
+          <h3>Dollop Coffee</h3>
+          <p>★★★★☆</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <div role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" hidden>
       <h2>Menu</h2>
-      <p class="placeholder">The menu is coming soon.</p>
-    </section>
+      <ul class="menu-list">
+        <li><span>Espresso</span><span>$3.50</span></li>
+        <li><span>Latte</span><span>$5.00</span></li>
+        <li><span>Drip coffee</span><span>$3.25</span></li>
+        <li><span>Iced matcha</span><span>$5.75</span></li>
+        <li><span>Butter croissant</span><span>$4.25</span></li>
+      </ul>
+      <p class="note">Sample menu. Prices may differ in the cafe.</p>
+    </div>
 
-    <section id="floor-plan">
+    <!-- Floor plan -->
+    <div role="tabpanel" id="panel-floor" aria-labelledby="tab-floor" hidden>
       <h2>Floor Plan</h2>
-      <p class="placeholder">The floor plan is coming soon.</p>
-    </section>
+      <svg class="floor-plan" viewBox="0 0 320 220" role="img" aria-label="Floor plan of Avenue Grid showing window seats, outlets, the counter and an accessible route from the entrance">
+        <rect x="4" y="4" width="312" height="212" rx="6" fill="#E8FBFA" stroke="#1F2D2B" stroke-width="2"/>
+        <line x1="20" y1="4" x2="300" y2="4" stroke="#6aa6d8" stroke-width="6"/>
+        <rect x="200" y="30" width="100" height="30" fill="#AFCCC5" stroke="#1F2D2B"/>
+        <text x="250" y="50" font-size="11" text-anchor="middle" fill="#1F2D2B">Counter</text>
+        <g fill="#fff" stroke="#1F2D2B">
+          <rect x="24" y="24" width="50" height="26"/><rect x="90" y="24" width="50" height="26"/>
+          <rect x="24" y="80" width="50" height="26"/><rect x="90" y="80" width="50" height="26"/>
+          <circle cx="60" cy="160" r="16"/><circle cx="130" cy="160" r="16"/>
+        </g>
+        <g fill="#c0392b"><circle cx="20" cy="37" r="4"/><circle cx="20" cy="93" r="4"/><circle cx="144" cy="93" r="4"/></g>
+        <path d="M160 216 V140 H220 V70" fill="none" stroke="#1F2D2B" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="160" y="210" font-size="11" text-anchor="end" fill="#1F2D2B">Entrance</text>
+      </svg>
+      <ul class="legend">
+        <li><span class="legend__swatch legend__swatch--window"></span> Window seats</li>
+        <li><span class="legend__swatch legend__swatch--outlet"></span> Outlets</li>
+        <li><span class="legend__swatch legend__swatch--route"></span> Accessible route</li>
+      </ul>
+    </div>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
@@ -67,5 +124,6 @@
     <a href="map.html"><span class="bottom-nav__icon" aria-hidden="true">📍</span>Map</a>
   </nav>
 
+  <script src="js/cafe-detail.js" defer></script>
 </body>
 </html>
