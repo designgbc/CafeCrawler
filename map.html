@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Map | Cafe Crawler</title>
-  <meta name="description" content="Find Toronto cafes near you on an interactive map.">
+  <meta name="description" content="Find Toronto cafes near you on an interactive map. Filter by outlets, late hours, laptop friendly spaces and accessibility.">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 </head>
 <body>
 
@@ -16,8 +18,27 @@
 
   <main class="page">
     <h1 class="page-title">Map</h1>
-    <p class="page-intro">Find cafes near you.</p>
-    <div class="map-preview map-preview--full">Map goes here</div>
+    <p class="page-intro">Find cafes near you. Filter by what you need, then tap a pin to see details.</p>
+
+    <div class="filter-bar" role="group" aria-label="Filter cafes">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="outlets" aria-pressed="false">Outlets</button>
+      <button type="button" class="chip" data-filter="open-late" aria-pressed="false">Open late</button>
+      <button type="button" class="chip" data-filter="laptop-friendly" aria-pressed="false">Laptop friendly</button>
+      <button type="button" class="chip" data-filter="accessible" aria-pressed="false">Accessible</button>
+    </div>
+
+    <div id="full-map" class="map-widget map-widget--full" aria-label="Map of Toronto cafes"></div>
+
+    <div class="map-tools">
+      <button type="button" class="chip" id="locate-btn">Find my location</button>
+      <p id="map-status" class="map-status" aria-live="polite"></p>
+    </div>
+
+    <section>
+      <h2>Cafes on the map</h2>
+      <ul id="map-cafe-list" class="cafe-list"></ul>
+    </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
@@ -27,5 +48,8 @@
     <a href="map.html" class="active" aria-current="page"><span class="bottom-nav__icon" aria-hidden="true">📍</span>Map</a>
   </nav>
 
+  <script src="js/cafes.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script src="js/map-page.js" defer></script>
 </body>
 </html>
