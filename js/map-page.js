@@ -32,11 +32,28 @@ function renderList(cafeList) {
     const showButton = document.createElement("button");
     showButton.type = "button";
     showButton.className = "cafe-row cafe-row--button";
-    showButton.innerHTML =
-      `<span class="cafe-row__name"></span><span class="cafe-row__meta"></span>`;
-    showButton.querySelector(".cafe-row__name").textContent = cafe.name;
-    showButton.querySelector(".cafe-row__meta").textContent =
-      `${cafe.rating} · ${cafe.distance} · Show on map`;
+    showButton.setAttribute("aria-label", `Show ${cafe.name} on the map`);
+
+    const thumb = document.createElement("span");
+    thumb.className = "cafe-thumb";
+    if (cafe.image) thumb.style.backgroundImage = `url('${cafe.image}')`;
+
+    const text = document.createElement("span");
+    text.className = "cafe-row__text";
+    const name = document.createElement("span");
+    name.className = "cafe-row__name";
+    name.textContent = cafe.name;
+    const meta = document.createElement("span");
+    meta.className = "cafe-row__meta";
+    meta.textContent = `★ ${cafe.rating} · ${cafe.distance}`;
+    text.append(name, meta);
+
+    const action = document.createElement("span");
+    action.className = "cafe-row__action";
+    action.setAttribute("aria-hidden", "true");
+    action.textContent = "📍";
+
+    showButton.append(thumb, text, action);
     showButton.addEventListener("click", () => {
       map.setView([cafe.lat, cafe.lng], 16);
       markers[cafe.name].openPopup();
